@@ -23,6 +23,12 @@ cursor-style-blink = false
 mouse-hide-while-typing = true
 confirm-close-surface = true
 
+# Programs (e.g. Claude Code menus) receive mouse clicks and scrolling.
+# Ctrl+Shift+M toggles that off and on, e.g. to stop stray clicks from
+# picking an option. The toggle lasts until Ghostty restarts.
+mouse-reporting = true
+keybind = ctrl+shift+m=toggle_mouse_reporting
+
 # Move between splits
 # Alt+Arrow avoids GNOME's Ctrl+Alt+Arrow workspace shortcuts
 keybind = alt+left=goto_split:left
