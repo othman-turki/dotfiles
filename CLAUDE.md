@@ -54,5 +54,11 @@ Packages are stowed one at a time, so a package being in the repo does not mean 
 - Optional tools are guarded with `type --query <tool>` so the shell still starts on a machine where they are not installed. The guards are not complete: `fish_greeting` calls `fastfetch`, the eza wrappers call `eza`, and the fzf variables call `fd`, all unguarded.
 - `conf.d/fnm.fish` is an exception to the rules above. It was written by the fnm installer and is kept close to generated (only the home path was changed to `$HOME`): no numeric prefix (so it loads after the numbered files), no header comment, and short-form `set`. Re-running the fnm installer may append a duplicate block, so check `git diff` afterwards. Do not use it as a model for new files.
 - Long option names are preferred over short flags (`set --global --export`, `abbr --add`).
+- Every function has a `--description`. Functions that take options parse them with `argparse` and support `-h/--help`.
+- A helper used by only one function lives in that function's file and is named `__<owner>_<name>` (e.g. `__upall_section` in `upall.fish`). Fish has no private functions, so the prefix marks it as internal and avoids name clashes.
+- Keep each function to one job and compose them: `upall` calls `chkboot` instead of duplicating it.
+- Return a meaningful exit status (0 = success) so functions can be chained with `and`/`or`. Document any other meaning in a comment, as `chkboot` does for "1 = no reboot needed".
+- Read `$status` right after the command it belongs to, or save it to a variable first (`set --local code $status`). Any command in between overwrites it.
+- Commands that only report or list must not need `sudo`. Changes go behind an explicit flag (e.g. `--apply`), and package managers are never run with `--yes`, so every change is shown before it happens.
 
 **Ghostty.** The config file is named `config.ghostty`, not `config`. Split navigation is bound to Alt+Arrow on purpose, because GNOME claims Ctrl+Alt+Arrow for workspace switching.
