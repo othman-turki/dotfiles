@@ -39,5 +39,7 @@ keybind = alt+down=goto_split:down
 # Close the current split, or the tab if it has only one terminal
 keybind = ctrl+shift+w=close_surface
 
-window-width = 120
-window-height = 36
+# Initial size in cells. Must stay at least 104x24 so fish_greeting shows
+# fastfetch; smaller terminals, such as splits, skip it.
+window-width = 112
+window-height = 32

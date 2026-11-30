@@ -40,7 +40,7 @@ Packages are stowed one at a time, so a package being in the repo does not mean 
 
 ## Conventions
 
-**Theme.** Everything uses Catppuccin Mocha: Ghostty's `theme`, the Starship `palette`, the fzf colors in `FZF_DEFAULT_OPTS`, and the eza and atuin theme files. Keep new tool configs on the same palette.
+**Theme.** Everything uses Catppuccin Mocha: Ghostty's `theme`, the Starship `palette`, the fzf colors in `FZF_DEFAULT_OPTS`, the hex colors in `fastfetch/.config/fastfetch/config.jsonc`, and the eza and atuin theme files. Keep new tool configs on the same palette.
 
 **Accent variants.** `eza/` and `atuin/` each ship all 14 Catppuccin Mocha accent variants as upstream files. For eza, the active theme is `theme.yml`, a copy of one variant (currently mauve). To switch accent, copy a different variant over `theme.yml` rather than editing colors by hand. The atuin package holds only themes, no `config.toml`.
 

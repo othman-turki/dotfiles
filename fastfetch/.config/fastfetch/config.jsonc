@@ -1,0 +1,43 @@
+// Catppuccin Mocha for fastfetch. Colors from github.com/catppuccin/palette (palette.json v1.8.0).
+// Keys: blue, green, peach. Separator: overlay0.
+// The color blocks at the bottom show your terminal palette: set the matching Catppuccin Mocha terminal theme too.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "color": {
+      "1": "#cba6f7",
+      "2": "#89b4fa",
+    },
+  },
+  "display": {
+    "separator": " › ",
+    "color": {
+      "keys": "#89b4fa",
+      "title": "#cba6f7",
+      "separator": "#6c7086",
+      "output": "#cdd6f4",
+    },
+  },
+  "modules": [
+    {
+      "type": "title",
+      "color": { "user": "#cba6f7", "at": "#6c7086", "host": "#89b4fa" },
+    },
+    { "type": "separator", "outputColor": "#6c7086" },
+    { "type": "os", "keyColor": "#89b4fa" },
+    { "type": "host", "keyColor": "#89b4fa" },
+    { "type": "kernel", "keyColor": "#89b4fa" },
+    { "type": "uptime", "keyColor": "#89b4fa" },
+    { "type": "packages", "keyColor": "#a6e3a1" },
+    { "type": "shell", "keyColor": "#a6e3a1" },
+    { "type": "de", "keyColor": "#a6e3a1" },
+    { "type": "wm", "keyColor": "#a6e3a1" },
+    { "type": "terminal", "keyColor": "#a6e3a1" },
+    { "type": "cpu", "keyColor": "#fab387" },
+    { "type": "gpu", "keyColor": "#fab387" },
+    { "type": "memory", "keyColor": "#fab387" },
+    { "type": "disk", "keyColor": "#fab387" },
+    "break",
+    { "type": "colors", "symbol": "circle" },
+  ],
+}
